@@ -1,120 +1,44 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/splash.svg">
-    <img src="assets/logo-light.svg" alt="PengVIn" width="460">
-  </picture>
-</p>
+# Blackscreen Wasted
 
-<h1 align="center">PengVIn</h1>
+A PengVIn mod for GTA VI that replaces the Wasted screen with a black, silent screen.
 
-<p align="center">
-  The penguin supremacy
-</p>
+## What it does
 
-## Note
-
-Windows is not and will not be supported.
-
-NVIDIA is a preview on Nightly, for GTX 16, RTX 20, RTX 30, RTX 40 and RTX 50 cards. It is not ready to play: it can freeze or restart the whole PC.
-
+- Covers the screen in black as soon as your character dies.
+- Mutes the game's audio.
+- Restores picture and sound about one second after you respawn.
 
 ## Requirements
 
-- Linux with an AVX2-capable CPU.
-- AMD, RDNA 2, 3 or 4. Currently mostly optimized for RDNA4.
-- Git, [Rustup](https://rustup.rs), a C compiler and glslang.
-- Radicle.
+- PengVIn on Linux, running title version 1.0.2.1
+- PipeWire or PulseAudio, with the `pactl` command
 
-## Install
+## Installation
 
-PengVIn's releases are signed by its maintainer and shared over [Radicle](https://radicle.dev). The installer and the launcher's updates fetch them from there, so you need Radicle even with a Git clone.
+1. Copy `mod.toml` and `libblackscreen_wasted.so` into `~/.local/share/PengVIn/mods/blackscreen-wasted/`. If you use another mods folder, copy them there.
+2. In the PengVIn Launcher, open **Mods** and enable **Blackscreen Wasted**.
+3. Restart the game.
 
-Install Radicle:
+Disable other mods that change the death sequence, such as Wasted Extender.
 
-```sh
-curl -sSfL https://radicle.dev/install | sh
-```
+## Building from source
 
-In a new terminal, create your Radicle identity and start its node:
+From the repository root:
 
 ```sh
-rad auth
-rad node start
+cargo build --release -p blackscreen-wasted
 ```
 
-Then install PengVIn. It builds from source, which takes a while, then opens; from then on it is in your application menu.
+The library is written to `target/release/libblackscreen_wasted.so`, and `mod.toml` is in `mods/blackscreen-wasted/`.
 
-```sh
-PATH="$HOME/.radicle/bin:$PATH" rad node connect --timeout 4s z6MkoD4tKh4U8QKLQi5c91QMrAPJNVKsXEmfXEWHnZN5YenP@hkm0b4ywrts.sn.mynetname.net:8776 || :
-PATH="$HOME/.radicle/bin:$PATH" rad clone --seed z6MkoD4tKh4U8QKLQi5c91QMrAPJNVKsXEmfXEWHnZN5YenP --scope followed --timeout 90s --signed-refs-feature-level parent rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b PengVIn &&
-  ./PengVIn/install.sh
-```
+## Troubleshooting
 
-## DLSSNR-AMD
+| Problem | What to do |
+| --- | --- |
+| The mod doesn't appear or load | Check its status in the Launcher's **Mods** tab. |
+| The screen is black but you still hear sound | Check that `pactl` works, then look for `audio:` lines in `.pengvin/logs/blackscreen-wasted.log` inside your mods folder. |
+| The game stays muted | Unmute it in your system's volume mixer. |
 
-PengVIn can run DLSSNR-AMD neural rendering on an AMD RDNA 4 GPU with RADV. It processes each real scene after upscaling and before frame generation, leaving the title's separate UI and PengVIn overlays untouched. Both SDR and HDR10 work. For HDR10, PengVIn applies the model's changes to the original 10-bit scene in linear light. The first activation builds the network in the background.
+## How it works
 
-In **Graphics Components → Neural rendering**, click **Install**. It downloads NVIDIA's `nvngx_dlssnr.dll` 310.9.16 from [RankFTW/rhi-repo](https://github.com/RankFTW/rhi-repo/releases/tag/dlssnr-310.9.16-nvidia) and checks it against a known SHA-256. **Choose file…** uses your own copy instead (310.9.16 or 310.8.0), or a ZIP containing it. Enable and tune DLSSNR-AMD under **Graphics → Neural rendering**. Setup builds the native Vulkan adapter, verifies the release files, and extracts the model weights without loading the DLL. It needs a C++ compiler, Vulkan headers and loader development files, and Python 3.
-
-```sh
-pengvin setup dlssnr
-pengvin run --set display.neural_rendering=true
-```
-
-You can choose `CC_SMALL_FP8`, `CC_SILVER_AARDWOLD`, or the optimized version of either for the next launch. Setup makes the optimized models from the ones in your DLL. **Model quality** sets how much of an optimized model runs in its faster form. PengVIn selects an available model automatically if the chosen one is not installed. See the [DLSSNR-AMD release](https://gitlab.com/mochizuki0323/DLSSNR-AMD/-/releases/v0.1.1-alpha-hotfix) for model and driver details.
-
-## Credits
-
-- 2SHY
-- AnitaNothahit
-- Arisechikun
-- Boobaloo
-- Cadyx
-- cbd
-- cerealfordinner
-- Class
-- ClosetPie
-- Communist Austin Ayers
-- d@wgson
-- Dazd
-- deadkid14
-- Dot
-- ę
-- eryk (larp)
-- Exo
-- FLOPPY
-- Florens
-- Freaknd
-- Fufunatorious
-- goldfishdev
-- Hellbound
-- HeroOfOlympus
-- Hufflez
-- igotinfected
-- Keldix
-- Kroete
-- ligmaballs
-- lobomfz
-- LOCKhart
-- luke was here :)
-- Noranumi
-- owlw
-- P@bc
-- post
-- Raptorbk45
-- Rollins
-- sandhu-s
-- Semog
-- SenNerd
-- Smimo
-- tav5c
-- umceko
-- v.v
-- Valak
-- VC12
-- volcie
-- zocram
-
-## Extra credits
-
-my beautiful wife
+The mod checks on each game tick whether the player is dead, draws a black overlay, and uses `pactl` to mute the `pengvin-audio` stream. It doesn't patch or hook the game's memory.
