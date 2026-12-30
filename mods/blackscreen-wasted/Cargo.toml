@@ -1,0 +1,15 @@
+# Expects PengVIn's source in a folder named PengVIn beside this one.
+[package]
+name = "blackscreen-wasted"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pengvin-mod.workspace = true
+
+[lints]
+workspace = true

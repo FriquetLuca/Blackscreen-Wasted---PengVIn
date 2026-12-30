@@ -1,0 +1,68 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/pengvin-mod",
+    "mods/blackscreen-wasted",
+]
+
+[workspace.package]
+version = "0.3.3"
+edition = "2024"
+rust-version = "1.100"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.dependencies]
+# Internal crates
+pengvin-mod = { path = "crates/pengvin-mod" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# Upstream warns on unsafe blocks without a SAFETY comment; eleven blocks in
+# this fork's newer GPU code still lack one.
+undocumented_unsafe_blocks = "allow"
+mem_forget = "warn"
+lossy_float_literal = "warn"
+unchecked_time_subtraction = "warn"
+map_err_ignore = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+let_underscore_future = "warn"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+# Dependencies (hashing, parsing) are hot paths when chewing through
+# gigabytes of game data; keep them fast even in debug builds.
+opt-level = 2
+debug = false
+
+[profile.release]
+debug = "line-tables-only"
+
+[profile.release.package."*"]
+codegen-units = 1
+
+[profile.quick]
+inherits = "release"
+lto = "off"
+incremental = true
+
+[profile.priority]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+# The profiling build: release code generation plus the probes
+# (`cargo profiling run --profiling`), in its own folder.
+[profile.profiling]
+inherits = "release"

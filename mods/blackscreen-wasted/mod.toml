@@ -1,0 +1,6 @@
+name = "Blackscreen Wasted"
+version = "0.1.0"
+author = "me"
+description = "Replaces the Wasted screen with a black, silent screen."
+library = "libblackscreen_wasted.so"
+enabled = true
