@@ -13,7 +13,7 @@
             "category": "Gameplay",
             "summary": "Wasted, Death",
             "description": "Replace the Wasted screen with a black, silent screen.",
-            "library": "libvillain_wear.so",
+            "library": "libblackscreen_wasted.so",
             "requires": [],
             "hotkeys": "",
             "notes": "Third-party prebuilt release",
