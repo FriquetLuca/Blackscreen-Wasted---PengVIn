@@ -1,0 +1,32 @@
+{
+    "schema_version": 1,
+    "branch": "mods",
+    "mods": [
+        {
+            "id": "blackscreen-wasted",
+            "added": "2026-12-30T3:50:48Z",
+            "name": "Blackscreen Wasted",
+            "version": "0.1.0",
+            "abi": "0.1.0",
+            "author": "FriquetLuca",
+            "updated": "2026-12-30T3:50:48Z",
+            "category": "Gameplay",
+            "summary": "Wasted, Death",
+            "description": "Replace the Wasted screen with a black, silent screen.",
+            "library": "libvillain_wear.so",
+            "requires": [],
+            "hotkeys": "",
+            "notes": "Third-party prebuilt release",
+            "upstream": "https://github.com/FriquetLuca/Blackscreen-Wasted---PengVIn",
+            "license": "MIT",
+            "icon": "",
+            "prebuilt": {
+                "repo": "FriquetLuca/Blackscreen-Wasted---PengVIn",
+                "tag": "v0.1.0",
+                "asset": "Blackscreen-Wasted-v0.1.0-Linux.tar.gz",
+                "sha256": "3b33c736e7195300aee8765411add5e3e30e2e57804a3cfaf3535017ba447398",
+                "size": 1359359
+            }
+        }
+    ]
+}
